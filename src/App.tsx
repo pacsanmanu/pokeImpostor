@@ -67,7 +67,7 @@ export default function App() {
 
   const addPlayer = () => {
     if (inputValue.trim()) {
-      setPlayers([...players, inputValue.trim()]);
+      setPlayers([...players, inputValue.trim().toUpperCase()]);
       setInputValue("");
     }
   };
@@ -182,7 +182,7 @@ export default function App() {
       if (newData.every((p) => p.seen)) {
         const randomIndex = Math.floor(Math.random() * players.length);
         const starterName = players[randomIndex];
-        setStatusText(`¡Todos listos! Empieza hablando: ${starterName}`);
+        setStatusText(`Empieza hablando ${starterName}`);
       }
     }
     setCurrentCardIndex(null);
@@ -289,12 +289,21 @@ export default function App() {
 
             {statusText && !loading && (
               <div className={cn(
-                "text-center p-6 rounded-2xl border shadow-sm transition-all duration-500",
-                statusText.includes("¡Todos listos!") 
-                  ? "bg-green-100 border-green-200 text-green-700 dark:bg-green-900/20 dark:border-green-800 dark:text-green-400 font-bold text-xl animate-bounce"
-                  : "bg-card border-border text-muted-foreground"
+                "text-center transition-all duration-500",
+                statusText.includes("Empieza hablando") 
+                  ? "text-foreground font-bold text-xl"
+                  : "p-6 rounded-2xl border shadow-sm bg-card border-border text-muted-foreground"
               )}>
-                {statusText}
+                {statusText.includes("Empieza hablando") ? (
+                  <div className="flex flex-col items-center gap-1">
+                    <span className="text-black text-lg font-normal">Empieza hablando</span>
+                    <span className="text-3xl font-black tracking-tight text-black">
+                      {statusText.replace("Empieza hablando ", "")}
+                    </span>
+                  </div>
+                ) : (
+                  statusText
+                )}
               </div>
             )}
 
